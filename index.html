@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Magic ✨ | Turn Ingredients Into Culinary Art</title>
+    
+    <!-- Google Fonts: Playfair Display for elegant headings, Inter for body text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ============================================
+           CSS CUSTOM PROPERTIES — Theme Tokens
+           Warm food-photography inspired palette
+           ============================================ */
+        :root {
+            /* Warm earthy palette - inspired by terracotta, saffron, cream */
+            --color-bg-start: #fdf6ec;
+            --color-bg-mid: #f7e6d0;
+            --color-bg-end: #f0d4b8;
+            
+            --color-primary: #c2410c;        /* burnt orange */
+            --color-primary-light: #ea580c;
+            --color-primary-dark: #9a3412;
+            
+            --color-accent: #b45309;         /* amber */
+            --color-accent-light: #d97706;
+            
+            --color-cream: #fffaf3;
+            --color-card-bg: #fffdf9;
+            
+            --color-text: #3d2817;           /* deep cocoa */
+            --color-text-muted: #78533a;
+            --color-text-light: #a08470;
+            
+            --color-border: #e8d4bc;
+            --color-error: #b91c1c;
+            
+            /* Typography */
+            --font-display: 'Playfair Display', Georgia, serif;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-script: 'Caveat', cursive;
+            
+            /* Shadows - soft and layered */
+            --shadow-sm: 0 2px 8px rgba(154, 52, 18, 0.06);
+            --shadow-md: 0 8px 24px rgba(154, 52, 18, 0.10);
+            --shadow-lg: 0 20px 60px rgba(154, 52, 18, 0.15);
+            --shadow-xl: 0 30px 80px rgba(154, 52, 18, 0.20);
+            
+            /* Spacing & Radius */
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            
+            /* Transitions */
+            --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+            --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        /* ============================================
+           RESET & BASE STYLES
+           ============================================ */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            color: var(--color-text);
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--color-bg-start) 0%, var(--color-bg-mid) 50%, var(--color-bg-end) 100%);
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Decorative background blobs */
+        body::before,
+        body::after {
+            content: '';
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        body::before {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #f4a261 0%, transparent 70%);
+            top: -100px;
+            left: -100px;
+            animation: float-blob 20s ease-in-out infinite;
+        }
+        
+        body::after {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, #e76f51 0%, transparent 70%);
+            bottom: -150px;
+            right: -150px;
+            animation: float-blob 25s ease-in-out infinite reverse;
+        }
+        
+        @keyframes float-blob {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, -30px) scale(1.1); }
+        }
+        
+        /* ============================================
+           LAYOUT — Main Container
+           ============================================ */
+        .app {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 720px;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        /* ============================================
+           HEADER
+           ============================================ */
+        .header {
+            text-align: center;
+            animation: fadeDown 800ms var(--ease-bounce) both;
+        }
+        
+        .header__eyebrow {
+            font-family: var(--font-script);
+            font-size: 1.5rem;
+            color: var(--color-accent);
+            margin-bottom: 0.25rem;
+            display: inline-block;
+            transform: rotate(-2deg);
+        }
+        
+        .header__title {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 900;
+            line-height: 1.1;
+            color: var(--color-text);
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.02em;
+        }
+        
+        .header__title em {
+            font-style: italic;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+        
+        .header__subtitle {
+            font-size: 1.05rem;
+            color: var(--color-text-muted);
+            max-width: 480px;
+            margin: 0 auto;
+        }
+        
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* ============================================
+           INPUT CARD — The form container
+           ============================================ */
+        .input-card {
+            background: var(--color-card-bg);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--color-border);
+            animation: fadeUp 800ms var(--ease-bounce) 100ms both;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Subtle paper texture overlay */
+        .input-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(194, 65, 12, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(180, 83, 9, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        @media (max-width: 640px) {
+            .input-grid {
+                grid-template-columns: 1fr;
+            }
+            .input-card {
+                padding: 1.75rem;
+            }
+        }
+        
+        /* ============================================
+           INPUT FIELDS — With floating labels & focus animation
+           ============================================ */
+        .input-group {
+            position: relative;
+        }
+        
+        .input-group__label {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--color-text-muted);
+            margin-bottom: 0.5rem;
+            transition: color var(--transition-base);
+        }
+        
+        .input-group__icon {
+            display: inline-flex;
+            font-size: 1rem;
+            transition: transform var(--transition-base);
+        }
+        
+        .input-group:focus-within .input-group__label {
+            color: var(--color-primary);
+        }
+        
+        .input-group:focus-within .input-group__icon {
+            transform: rotate(-10deg) scale(1.2);
+        }
+        
+        .input-group__field {
+            width: 100%;
+            padding: 0.95rem 1.1rem;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            color: var(--color-text);
+            background: var(--color-cream);
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-md);
+            outline: none;
+            transition: all var(--transition-base);
+        }
+        
+        .input-group__field::placeholder {
+            color: var(--color-text-light);
+            font-style: italic;
+        }
+        
+        .input-group__field:hover {
+            border-color: #d4b896;
+        }
+        
+        .input-group__field:focus {
+            border-color: var(--color-primary);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(194, 65, 12, 0.12), var(--shadow-md);
+            transform: translateY(-2px);
+        }
+        
+        /* Error state */
+        .input-group.has-error .input-group__field {
+            border-color: var(--color-error);
+            background: #fef2f2;
+            animation: shake 400ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+        }
+        
+        .input-group__error {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 0.4rem;
+            font-size: 0.78rem;
+            color: var(--color-error);
+            opacity: 0;
+            transform: translateY(-4px);
+            transition: all var(--transition-base);
+            pointer-events: none;
+            font-weight: 500;
+        }
+        
+        .input-group.has-error .input-group__error {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-1px, 0, 0); }
+            20%, 80% { transform: translate3d(2px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+            40%, 60% { transform: translate3d(4px, 0, 0); }
+        }
+        
+        /* ============================================
+           COOK MAGIC BUTTON — Hero CTA with shimmer
+           ============================================ */
+        .cook-button {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            width: 100%;
+            padding: 1.15rem 2rem;
+            font-family: var(--font-body);
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            color: #fff;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent-light) 100%);
+            border: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(194, 65, 12, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transition: all var(--transition-base);
+            isolation: isolate;
+        }
+        
+        /* Shimmer overlay */
+        .cook-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent 0%,
+                rgba(255, 255, 255, 0.3) 50%,
+                transparent 100%
+            );
+            transition: left 600ms ease;
+            z-index: 1;
+        }
+        
+        .cook-button:hover {
+            transform: translateY(-3px) scale(1.01);
+            box-shadow: 0 16px 40px rgba(194, 65, 12, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+        
+        .cook-button:hover::before {
+            left: 100%;
+        }
+        
+        .cook-button:active {
+            transform: translateY(-1px) scale(0.99);
+            transition-duration: 80ms;
+        }
+        
+        .cook-button:disabled {
+            cursor: not-allowed;
+            opacity: 0.85;
+        }
+        
+        .cook-button__icon {
+            font-size: 1.3rem;
+            transition: transform var(--transition-base);
+            display: inline-block;
+        }
+        
+        .cook-button:hover .cook-button__icon {
+            animation: sparkle-spin 800ms ease-in-out;
+        }
+        
+        @keyframes sparkle-spin {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(-15deg) scale(1.2); }
+            75% { transform: rotate(15deg) scale(1.2); }
+        }
+        
+        /* Ripple effect */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            transform: scale(0);
+            animation: ripple-expand 600ms ease-out;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        @keyframes ripple-expand {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+        
+        /* Loading state */
+        .cook-button.is-loading .cook-button__text,
+        .cook-button.is-loading .cook-button__icon {
+            opacity: 0;
+        }
+        
+        .cook-button__loader {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .cook-button.is-loading .cook-button__loader {
+            display: flex;
+        }
+        
+        .loader-dots {
+            display: inline-flex;
+            gap: 4px;
+        }
+        
+        .loader-dots span {
+            width: 8px;
+            height: 8px;
+            background: #fff;
+            border-radius: 50%;
+            animation: dot-bounce 1.4s ease-in-out infinite;
+        }
+        
+        .loader-dots span:nth-child(2) { animation-delay: 0.16s; }
+        .loader-dots span:nth-child(3) { animation-delay: 0.32s; }
+        
+        @keyframes dot-bounce {
+            0%, 80%, 100% { transform: scale(0.6); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+        
+        /* ============================================
+           RECIPE CARD — The output masterpiece
+           ============================================ */
+        .recipe-card {
+            background: var(--color-card-bg);
+            border-radius: var(--radius-xl);
+            padding: 3rem 2.5rem;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid var(--color-border);
+            position: relative;
+            overflow: hidden;
+            display: none;
+        }
+        
+        .recipe-card.is-visible {
+            display: block;
+            animation: cardReveal 800ms var(--ease-bounce) both;
+        }
+        
+        @keyframes cardReveal {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        /* Decorative corner ornaments */
+        .recipe-card::before,
+        .recipe-card::after {
+            content: '';
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, rgba(194, 65, 12, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        
+        .recipe-card::before {
+            top: -40px;
+            left: -40px;
+        }
+        
+        .recipe-card::after {
+            bottom: -40px;
+            right: -40px;
+        }
+        
+        @media (max-width: 640px) {
+            .recipe-card {
+                padding: 2rem 1.5rem;
+            }
+        }
+        
+        /* Recipe header */
+        .recipe-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .recipe-header__eyebrow {
+            font-family: var(--font-script);
+            font-size: 1.4rem;
+            color: var(--color-accent);
+            margin-bottom: 0.25rem;
+            animation: fadeIn 600ms ease 200ms both;
+        }
+        
+        .recipe-header__emoji {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+            animation: emojiPop 700ms var(--ease-bounce) 300ms both;
+        }
+        
+        @keyframes emojiPop {
+            from { opacity: 0; transform: scale(0) rotate(-30deg); }
+            to { opacity: 1; transform: scale(1) rotate(0); }
+        }
+        
+        .recipe-header__title {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+            font-weight: 700;
+            font-style: italic;
+            line-height: 1.15;
+            color: var(--color-text);
+            margin-bottom: 1rem;
+            letter-spacing: -0.01em;
+            animation: fadeUp 600ms ease 400ms both;
+        }
+        
+        /* Decorative divider */
+        .recipe-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1.5rem 0 2rem;
+            animation: fadeIn 600ms ease 500ms both;
+        }
+        
+        .recipe-divider__line {
+            height: 1px;
+            width: 60px;
+            background: linear-gradient(90deg, transparent, var(--color-border), transparent);
+        }
+        
+        .recipe-divider__ornament {
+            font-size: 1.2rem;
+            color: var(--color-accent);
+        }
+        
+        /* Ingredients summary */
+        .recipe-ingredients {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            animation: fadeUp 600ms ease 600ms both;
+        }
+        
+        .ingredient-chip {
+            padding: 0.4rem 0.9rem;
+            background: linear-gradient(135deg, #fef3e2, #fde4c6);
+            border: 1px solid var(--color-border);
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--color-text-muted);
+            text-transform: lowercase;
+        }
+        
+        /* Recipe steps */
+        .recipe-steps {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+        
+        .recipe-step {
+            display: flex;
+            gap: 1.25rem;
+            align-items: flex-start;
+            padding: 1.25rem;
+            background: linear-gradient(135deg, #fffbf4 0%, #fdf4e3 100%);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--color-border);
+            transition: all var(--transition-base);
+            opacity: 0;
+            transform: translateX(-20px);
+            animation: stepSlideIn 500ms var(--ease-bounce) both;
+        }
+        
+        .recipe-step:nth-child(1) { animation-delay: 700ms; }
+        .recipe-step:nth-child(2) { animation-delay: 850ms; }
+        .recipe-step:nth-child(3) { animation-delay: 1000ms; }
+        
+        @keyframes stepSlideIn {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .recipe-step:hover {
+            transform: translateX(4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--color-primary-light);
+        }
+        
+        .recipe-step__number {
+            flex-shrink: 0;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent-light) 100%);
+            border-radius: 50%;
+            box-shadow: 0 4px 12px rgba(194, 65, 12, 0.3);
+        }
+        
+        .recipe-step__content {
+            flex: 1;
+            padding-top: 0.5rem;
+            font-size: 1rem;
+            line-height: 1.65;
+            color: var(--color-text);
+        }
+        
+        /* Recipe footer */
+        .recipe-footer {
+            margin-top: 2.5rem;
+            text-align: center;
+            animation: fadeIn 600ms ease 1200ms both;
+        }
+        
+        .recipe-footer__note {
+            font-family: var(--font-script);
+            font-size: 1.25rem;
+            color: var(--color-text-muted);
+            margin-bottom: 1rem;
+        }
+        
+        .recipe-footer__btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.25rem;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--color-primary);
+            background: transparent;
+            border: 2px solid var(--color-border);
+            border-radius: 100px;
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+        
+        .recipe-footer__btn:hover {
+            background: var(--color-primary);
+            color: #fff;
+            border-color: var(--color-primary);
+            transform: translateY(-2px);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* ============================================
+           FOOTER
+           ============================================ */
+        .app-footer {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--color-text-light);
+            margin-top: 1rem;
+        }
+        
+        .app-footer a {
+            color: var(--color-primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="app">
+        <!-- ============================================
+             HEADER
+             ============================================ -->
+        <header class="header">
+            <span class="header__eyebrow">a pinch of magic ✨</span>
+            <h1 class="header__title">Three ingredients,<br><em>one delicious idea</em>.</h1>
+            <p class="header__subtitle">Tell us what you have. We'll dream up a dish worth cooking tonight.</p>
+        </header>
+        
+        <!-- ============================================
+             INPUT CARD
+             ============================================ -->
+        <section class="input-card">
+            <form class="input-form" id="recipeForm" novalidate>
+                <div class="input-grid">
+                    <div class="input-group" data-index="1">
+                        <label class="input-group__label" for="ing1">
+                            <span class="input-group__icon">🥩</span>
+                            Ingredient 1
+                        </label>
+                        <input 
+                            type="text" 
+                            id="ing1" 
+                            class="input-group__field" 
+                            placeholder="e.g. chicken"
+                            autocomplete="off"
+                            maxlength="40">
+                        <span class="input-group__error">Don't leave me empty!</span>
+                    </div>
+                    
+                    <div class="input-group" data-index="2">
+                        <label class="input-group__label" for="ing2">
+                            <span class="input-group__icon">🍋</span>
+                            Ingredient 2
+                        </label>
+                        <input 
+                            type="text" 
+                            id="ing2" 
+                            class="input-group__field" 
+                            placeholder="e.g. lemon"
+                            autocomplete="off"
+                            maxlength="40">
+                        <span class="input-group__error">This one too!</span>
+                    </div>
+                    
+                    <div class="input-group" data-index="3">
+                        <label class="input-group__label" for="ing3">
+                            <span class="input-group__icon">🧄</span>
+                            Ingredient 3
+                        </label>
+                        <input 
+                            type="text" 
+                            id="ing3" 
+                            class="input-group__field" 
+                            placeholder="e.g. garlic"
+                            autocomplete="off"
+                            maxlength="40">
+                        <span class="input-group__error">One more please!</span>
+                    </div>
+                </div>
+                
+                <button type="submit" class="cook-button" id="cookBtn">
+                    <span class="cook-button__icon">✨</span>
+                    <span class="cook-button__text">Cook Magic</span>
+                    <span class="cook-button__loader">
+                        <span class="loader-dots"><span></span><span></span><span></span></span>
+                        Whisking up something delicious...
+                    </span>
+                </button>
+            </form>
+        </section>
+        
+        <!-- ============================================
+             RECIPE OUTPUT CARD (dynamically populated)
+             ============================================ -->
+        <article class="recipe-card" id="recipeCard" aria-live="polite">
+            <!-- Populated by JS -->
+        </article>
+        
+        <footer class="app-footer">
+            <p>Crafted with love, butter, and a dash of imagination 🧈</p>
+        </footer>
+    </main>
+    
+    <script>
+        /* ============================================
+           RECIPE MAGIC ENGINE
+           A client-side recipe generator that creates
+           creative dish names and 3-step recipes from
+           any 3 ingredients the user provides.
+           ============================================ */
+        
+        (function() {
+            'use strict';
+            
+            // ---------- DOM References ----------
+            const form = document.getElementById('recipeForm');
+            const cookBtn = document.getElementById('cookBtn');
+            const recipeCard = document.getElementById('recipeCard');
+            const inputs = [
+                document.getElementById('ing1'),
+                document.getElementById('ing2'),
+                document.getElementById('ing3')
+            ];
+            const inputGroups = document.querySelectorAll('.input-group');
+            
+            /* ============================================
+               CREATIVE NAMING POOLS
+               Used to construct evocative, restaurant-menu
+               style dish names from user ingredients.
+               ============================================ */
+            const adjectives = [
+                'Rustic', 'Velvet', 'Golden', 'Sun-Kissed', 'Midnight', 
+                'Heirloom', 'Whispering', 'Smoky', 'Wildflower', 'Charred', 
+                'Silken', 'Tuscan', 'Moonlit', 'Spiced', 'Twilight',
+                'Garden-Fresh', 'Brown-Butter', 'Saffron-Touched', 'Honey-Glazed', 'Crispy'
+            ];
+            
+            const preparations = [
+                'Braised', 'Roasted', 'Pan-Seared', 'Slow-Simmered', 'Glazed',
+                'Confit', 'Caramelized', 'Blistered', 'Hand-Torn', 'Smothered',
+                'Crispy', 'Buttery', 'Charred', 'Marinated', 'Poached'
+            ];
+            
+            const formats = [
+                '{prep} {ing1} with {ing2} & {ing3}',
+                '{adj} {ing1} over {ing2}-{ing3} Confit',
+                '{ing1} {prep} in {ing2} & Wild {ing3}',
+                '{adj} {ing2} {ing1} with a {ing3} Whisper',
+                '{prep} {ing1} & {ing2} en Croûte with {ing3}',
+                'The {adj} {ing1}: a {ing2}-{ing3} Symphony',
+                '{ing1} à la {ing2}, finished with {ing3}',
+                '{adj} {ing3}-Kissed {ing1} & {ing2}',
+                '{prep} {ing1} on a Bed of {ing2} & {ing3}',
+                '{adj} {ing1} {ing2} {ing3} Tartine'
+            ];
+            
+            /* ============================================
+               INGREDIENT INTELLIGENCE
+               Maps ingredient keywords to relevant emoji
+               and cooking techniques for contextual recipes.
+               ============================================ */
+            const ingredientMeta = {
+                // Proteins
+                chicken:  { emoji: '🍗', type: 'protein',  verbs: ['sear', 'roast', 'braise'], temp: 'medium-high heat' },
+                beef:     { emoji: '🥩', type: 'protein',  verbs: ['sear', 'grill', 'braise'], temp: 'high heat' },
+                pork:     { emoji: '🥓', type: 'protein',  verbs: ['roast', 'sear', 'glaze'],  temp: 'medium heat' },
+                fish:     { emoji: '🐟', type: 'protein',  verbs: ['pan-fry', 'poach', 'sear'], temp: 'medium heat' },
+                salmon:   { emoji: '🍣', type: 'protein',  verbs: ['sear', 'roast', 'glaze'],  temp: 'medium-high heat' },
+                shrimp:   { emoji: '🦐', type: 'protein',  verbs: ['sauté', 'grill', 'toss'],  temp: 'high heat' },
+                tofu:     { emoji: '🧈', type: 'protein',  verbs: ['crisp', 'glaze', 'marinate'], temp: 'medium-high heat' },
+                egg:      { emoji: '🥚', type: 'protein',  verbs: ['whisk', 'poach', 'fold'],   temp: 'low heat' },
+                eggs:     { emoji: '🥚', type: 'protein',  verbs: ['whisk', 'poach', 'fold'],   temp: 'low heat' },
+                
+                // Aromatics
+                garlic:   { emoji: '🧄', type: 'aromatic', verbs: ['mince', 'crush', 'toast'],  temp: 'low heat' },
+                onion:    { emoji: '🧅', type: 'aromatic', verbs: ['caramelize', 'slice', 'sweat'], temp: 'medium-low heat' },
+                ginger:   { emoji: '🌶️', type: 'aromatic', verbs: ['grate', 'mince', 'infuse'],  temp: 'low heat' },
+                shallot:  { emoji: '🧅', type: 'aromatic', verbs: ['mince', 'sweat', 'pickle'], temp: 'medium-low heat' },
+                
+                // Citrus & acid
+                lemon:    { emoji: '🍋', type: 'citrus',   verbs: ['zest', 'juice', 'finish'],  temp: 'no heat' },
+                lime:     { emoji: '🍋‍🟩', type: 'citrus', verbs: ['zest', 'juice', 'finish'],  temp: 'no heat' },
+                orange:   { emoji: '🍊', type: 'citrus',   verbs: ['zest', 'juice', 'reduce'],  temp: 'medium heat' },
+                vinegar:  { emoji: '🫙', type: 'acid',     verbs: ['drizzle', 'reduce', 'whisk'], temp: 'low heat' },
+                
+                // Vegetables
+                tomato:   { emoji: '🍅', type: 'veg',      verbs: ['blister', 'simmer', 'roast'], temp: 'medium heat' },
+                potato:   { emoji: '🥔', type: 'veg',      verbs: ['roast', 'crisp', 'mash'],   temp: 'high heat' },
+                carrot:   { emoji: '🥕', type: 'veg',      verbs: ['glaze', 'roast', 'shave'],  temp: 'medium heat' },
+                spinach:  { emoji: '🥬', type: 'veg',      verbs: ['wilt', 'fold', 'sauté'],    temp: 'medium heat' },
+                mushroom: { emoji: '🍄', type: 'veg',      verbs: ['sear', 'sauté', 'roast'],   temp: 'high heat' },
+                pepper:   { emoji: '🫑', type: 'veg',      verbs: ['char', 'roast', 'slice'],   temp: 'high heat' },
+                avocado:  { emoji: '🥑', type: 'veg',      verbs: ['slice', 'mash', 'fan'],     temp: 'no heat' },
+                broccoli: { emoji: '🥦', type: 'veg',      verbs: ['roast', 'char', 'blanch'],  temp: 'high heat' },
+                corn:     { emoji: '🌽', type: 'veg',      verbs: ['char', 'roast', 'shave'],   temp: 'high heat' },
+                
+                // Carbs
+                pasta:    { emoji: '🍝', type: 'carb',     verbs: ['boil', 'toss', 'finish'],   temp: 'rolling boil' },
+                rice:     { emoji: '🍚', type: 'carb',     verbs: ['steam', 'toast', 'fold'],   temp: 'low heat' },
+                bread:    { emoji: '🍞', type: 'carb',     verbs: ['toast', 'tear', 'grill'],   temp: 'medium-high heat' },
+                noodles:  { emoji: '🍜', type: 'carb',     verbs: ['boil', 'toss', 'slurp'],    temp: 'rolling boil' },
+                quinoa:   { emoji: '🌾', type: 'carb',     verbs: ['toast', 'simmer', 'fluff'], temp: 'low heat' },
+                
+                // Dairy / fat
+                butter:   { emoji: '🧈', type: 'fat',      verbs: ['brown', 'foam', 'melt'],    temp: 'medium-low heat' },
+                cheese:   { emoji: '🧀', type: 'fat',      verbs: ['shave', 'melt', 'crumble'], temp: 'low heat' },
+                cream:    { emoji: '🥛', type: 'fat',      verbs: ['reduce', 'whisk', 'fold'],  temp: 'low heat' },
+                yogurt:   { emoji: '🥛', type: 'fat',      verbs: ['dollop', 'whisk', 'swirl'], temp: 'no heat' },
+                oil:      { emoji: '🫒', type: 'fat',      verbs: ['drizzle', 'shimmer', 'pool'], temp: 'medium-high heat' },
+                
+                // Herbs & spices
+                basil:    { emoji: '🌿', type: 'herb',     verbs: ['tear', 'chiffonade', 'scatter'], temp: 'no heat' },
+                rosemary: { emoji: '🌿', type: 'herb',     verbs: ['infuse', 'strip', 'crush'], temp: 'medium heat' },
+                thyme:    { emoji: '🌿', type: 'herb',     verbs: ['strip', 'sprig', 'infuse'], temp: 'medium heat' },
+                cilantro: { emoji: '🌿', type: 'herb',     verbs: ['chop', 'scatter', 'finish'], temp: 'no heat' },
+                parsley:  { emoji: '🌿', type: 'herb',     verbs: ['chop', 'scatter', 'mince'], temp: 'no heat' },
+                mint:     { emoji: '🌿', type: 'herb',     verbs: ['tear', 'muddle', 'scatter'], temp: 'no heat' },
+                chili:    { emoji: '🌶️', type: 'spice',   verbs: ['flake', 'crush', 'bloom'],  temp: 'medium heat' },
+                
+                // Sweet
+                honey:    { emoji: '🍯', type: 'sweet',    verbs: ['drizzle', 'glaze', 'warm'], temp: 'low heat' },
+                sugar:    { emoji: '🍬', type: 'sweet',    verbs: ['caramelize', 'sprinkle', 'dissolve'], temp: 'medium heat' },
+                chocolate: { emoji: '🍫', type: 'sweet',   verbs: ['melt', 'shave', 'temper'],  temp: 'low heat' }
+            };
+            
+            /**
+             * Look up metadata for an ingredient by trying several
+             * matching strategies (exact, substring, then fallback).
+             */
+            function getIngredientMeta(name) {
+                const clean = name.toLowerCase().trim();
+                
+                // 1. Exact match
+                if (ingredientMeta[clean]) return ingredientMeta[clean];
+                
+                // 2. Substring match (any direction)
+                for (const key in ingredientMeta) {
+                    if (clean.includes(key) || key.includes(clean)) {
+                        return ingredientMeta[key];
+                    }
+                }
+                
+                // 3. Generic fallback
+                return {
+                    emoji: '🌿',
+                    type: 'mystery',
+                    verbs: ['prepare', 'season', 'fold'],
+                    temp: 'medium heat'
+                };
+            }
+            
+            /* ============================================
+               UTILITY HELPERS
+               ============================================ */
+            const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+            const capitalize = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+            const titleCase = (s) => s.split(' ').map(capitalize).join(' ');
+            
+            /* ============================================
+               DISH NAME GENERATOR
+               Builds a creative restaurant-style dish title.
+               ============================================ */
+            function generateDishName(ing1, ing2, ing3) {
+                const template = pick(formats);
+                return template
+                    .replace('{ing1}', titleCase(ing1))
+                    .replace('{ing2}', titleCase(ing2))
+                    .replace('{ing3}', titleCase(ing3))
+                    .replace('{adj}', pick(adjectives))
+                    .replace('{prep}', pick(preparations));
+            }
+            
+            /* ============================================
+               RECIPE STEP GENERATOR
+               Uses ingredient metadata to construct
+               three coherent, contextual cooking steps.
+               ============================================ */
+            function generateSteps(ing1, ing2, ing3) {
+                const m1 = getIngredientMeta(ing1);
+                const m2 = getIngredientMeta(ing2);
+                const m3 = getIngredientMeta(ing3);
+                
+                // Decide which ingredient is the "hero" (protein > carb > veg > other)
+                const priority = { protein: 5, carb: 4, veg: 3, aromatic: 2, herb: 1, citrus: 1, fat: 1, sweet: 1, mystery: 0 };
+                const ingredients = [
+                    { name: ing1, meta: m1 },
+                    { name: ing2, meta: m2 },
+                    { name: ing3, meta: m3 }
+                ].sort((a, b) => (priority[b.meta.type] || 0) - (priority[a.meta.type] || 0));
+                
+                const hero = ingredients[0];
+                const supporting = ingredients[1];
+                const finisher = ingredients[2];
+                
+                // Step 1 — Prep
+                const step1Templates = [
+                    `Begin by patting your <strong>${hero.name}</strong> dry and seasoning generously with salt and freshly cracked pepper. Meanwhile, ${pick(supporting.meta.verbs)} the <strong>${supporting.name}</strong> and have your <strong>${finisher.name}</strong> ready by the stove — great cooking rewards the prepared.`,
+                    `Set a heavy pan over ${hero.meta.temp} with a swirl of good olive oil. While it warms, ${pick(supporting.meta.verbs)} the <strong>${supporting.name}</strong> into bite-sized pieces and season your <strong>${hero.name}</strong> with flaky sea salt — let it come closer to room temperature for an even cook.`,
+                    `Gather your trio: pat the <strong>${hero.name}</strong> dry (moisture is the enemy of a good crust), ${pick(supporting.meta.verbs)} the <strong>${supporting.name}</strong>, and gently bruise the <strong>${finisher.name}</strong> to wake up its aromatics.`
+                ];
+                
+                // Step 2 — Cook
+                const step2Templates = [
+                    `${capitalize(pick(hero.meta.verbs))} the <strong>${hero.name}</strong> in the hot pan, undisturbed, until deeply golden — about 4–5 minutes per side. Tumble in the <strong>${supporting.name}</strong> during the last few minutes, letting it soak up all that flavorful fond.`,
+                    `Add the <strong>${hero.name}</strong> to the pan and let it ${pick(hero.meta.verbs)} undisturbed — resist the urge to fuss. Once a beautiful crust forms, lower the heat slightly and introduce the <strong>${supporting.name}</strong>, swirling to coat everything in those gorgeous pan juices.`,
+                    `Lay the <strong>${hero.name}</strong> into the pan with confidence — you'll hear that satisfying sizzle. Cook until you've achieved real color, then nestle in the <strong>${supporting.name}</strong> and let the flavors marry over ${supporting.meta.temp} for another 3–4 minutes.`
+                ];
+                
+                // Step 3 — Finish & plate
+                const step3Templates = [
+                    `Finish with the <strong>${finisher.name}</strong> — ${pick(finisher.meta.verbs)} it directly over the top to lift the whole dish. Let everything rest for two minutes off-heat, then plate, drizzle with the pan juices, and serve with crusty bread for swiping up every last drop.`,
+                    `Off the heat, ${pick(finisher.meta.verbs)} the <strong>${finisher.name}</strong> over your beautiful creation — this is where the magic happens. Taste, adjust seasoning, and plate on warm dishes. Garnish with a final flourish and serve immediately while everything is glistening.`,
+                    `Pull the pan from the heat and shower with the <strong>${finisher.name}</strong>, allowing the residual warmth to coax out its fragrance. Plate family-style on a warm platter, drizzle with any remaining pan sauce, and finish with a generous crack of black pepper. Buon appetito.`
+                ];
+                
+                return [
+                    pick(step1Templates),
+                    pick(step2Templates),
+                    pick(step3Templates)
+                ];
+            }
+            
+            /* ============================================
+               PICK A REPRESENTATIVE EMOJI
+               Returns the most "hero-like" emoji from the
+               three ingredients to decorate the recipe card.
+               ============================================ */
+            function getHeroEmoji(ing1, ing2, ing3) {
+                const priority = { protein: 5, carb: 4, veg: 3, sweet: 3, aromatic: 2, citrus: 2, herb: 1, fat: 1, acid: 1, spice: 1, mystery: 0 };
+                const metas = [
+                    getIngredientMeta(ing1),
+                    getIngredientMeta(ing2),
+                    getIngredientMeta(ing3)
+                ];
+                metas.sort((a, b) => (priority[b.type] || 0) - (priority[a.type] || 0));
+                return metas[0].emoji;
+            }
+            
+            /* ============================================
+               INPUT VALIDATION
+               ============================================ */
+            function validateInputs() {
+                let allValid = true;
+                
+                inputs.forEach((input, i) => {
+                    const group = inputGroups[i];
+                    const value = input.value.trim();
+                    
+                    if (!value) {
+                        group.classList.add('has-error');
+                        allValid = false;
+                    } else {
+                        group.classList.remove('has-error');
+                    }
+                });
+                
+                return allValid;
+            }
+            
+            // Clear error state as soon as user starts typing
+            inputs.forEach((input, i) => {
+                input.addEventListener('input', () => {
+                    if (input.value.trim()) {
+                        inputGroups[i].classList.remove('has-error');
+                    }
+                });
+                
+                // Trigger Enter to advance focus or submit
+                input.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' && i < inputs.length - 1 && input.value.trim()) {
+                        e.preventDefault();
+                        inputs[i + 1].focus();
+                    }
+                });
+            });
+            
+            /* ============================================
+               RIPPLE EFFECT ON BUTTON
+               ============================================ */
+            cookBtn.addEventListener('click', function(e) {
+                if (this.disabled) return;
+                
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const ripple = document.createElement('span');
+                ripple.className = 'ripple';
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+                ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+                this.appendChild(ripple);
+                
+                setTimeout(() => ripple.remove(), 600);
+            });
+            
+            /* ============================================
+               RENDER THE RECIPE CARD
+               ============================================ */
+            function renderRecipe(ingredients) {
+                const [ing1, ing2, ing3] = ingredients;
+                const dishName = generateDishName(ing1, ing2, ing3);
+                const steps = generateSteps(ing1, ing2, ing3);
+                const emoji = getHeroEmoji(ing1, ing2, ing3);
+                
+                recipeCard.innerHTML = `
+                    <header class="recipe-header">
+                        <div class="recipe-header__eyebrow">tonight, you're cooking…</div>
+                        <div class="recipe-header__emoji">${emoji}</div>
+                        <h2 class="recipe-header__title">${dishName}</h2>
+                    </header>
+                    
+                    <div class="recipe-divider" aria-hidden="true">
+                        <span class="recipe-divider__line"></span>
+                        <span class="recipe-divider__ornament">❦</span>
+                        <span class="recipe-divider__line"></span>
+                    </div>
+                    
+                    <div class="recipe-ingredients">
+                        ${ingredients.map(i => `<span class="ingredient-chip">${i}</span>`).join('')}
+                    </div>
+                    
+                    <ol class="recipe-steps">
+                        ${steps.map((step, i) => `
+                            <li class="recipe-step">
+                                <span class="recipe-step__number">${i + 1}</span>
+                                <p class="recipe-step__content">${step}</p>
+                            </li>
+                        `).join('')}
+                    </ol>
+                    
+                    <div class="recipe-footer">
+                        <p class="recipe-footer__note">Bon appétit, chef.</p>
+                        <button type="button" class="recipe-footer__btn" id="tryAgainBtn">
+                            <span>🎲</span> Spin a new recipe
+                        </button>
+                    </div>
+                `;
+                
+                // Reset animations: remove the class then re-add next frame
+                recipeCard.classList.remove('is-visible');
+                void recipeCard.offsetWidth; // force reflow
+                recipeCard.classList.add('is-visible');
+                
+                // Wire up the "try again" button
+                document.getElementById('tryAgainBtn').addEventListener('click', () => {
+                    renderRecipe(ingredients);
+                });
+                
+                // Smooth scroll the card into view
+                setTimeout(() => {
+                    recipeCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 200);
+            }
+            
+            /* ============================================
+               FORM SUBMIT HANDLER
+               ============================================ */
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                if (!validateInputs()) {
+                    // Subtle haptic-style nudge: scroll first invalid into view
+                    const firstError = document.querySelector('.input-group.has-error input');
+                    if (firstError) firstError.focus();
+                    return;
+                }
+                
+                const ingredients = inputs.map(input => input.value.trim());
+                
+                // Enter loading state
+                cookBtn.classList.add('is-loading');
+                cookBtn.disabled = true;
+                
+                // Simulate API thinking time (feels more "magical" than instant)
+                const cookingTime = 1400 + Math.random() * 800;
+                
+                setTimeout(() => {
+                    renderRecipe(ingredients);
+                    
+                    // Exit loading state
+                    cookBtn.classList.remove('is-loading');
+                    cookBtn.disabled = false;
+                }, cookingTime);
+            });
+            
+            // Focus the first input on load for instant interaction
+            window.addEventListener('load', () => {
+                setTimeout(() => inputs[0].focus({ preventScroll: true }), 400);
+            });
+        })();
+    </script>
+</body>
+</html>
